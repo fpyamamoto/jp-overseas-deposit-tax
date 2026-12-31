@@ -745,7 +745,7 @@
         <li data-i18n-html="s2_li2">別収入（副業・不動産・他の投資益など）がある場合は<strong>利息と合算して判定</strong>します。利息単独で20万円以下でも、合算で超えることがあります。</li>
         <li data-i18n-html="s2_li3"><strong>給与収入が2,000万円を超える</strong>とき。金額にかかわらず確定申告が必要です。</li>
       </ul>
-      <div class="callout" data-i18n-html="s2_resident"><strong>住民税は別扱い</strong>です。所得税の20万円ルールは住民税には適用されません。給与以外の所得（利息など）があり、所得税の確定申告をしない場合は、利息などを受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。所得税の確定申告をすれば、住民税の申告もしたものとみなされます（同法317条の3第1項）。</div>
+      <div class="callout" data-i18n-html="s2_resident"><strong>住民税は別扱い</strong>です。所得税の20万円ルールは住民税には適用されません。給与以外の所得（利息など）があり、所得税の確定申告をしない場合は、利息などを受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。所得税の確定申告をすれば、原則として、住民税の申告もしたものとみなされます（同法317条の3第1項）。</div>
     </div>
   </section>
 
@@ -1034,10 +1034,10 @@ const I18N = {
     vFileTitle:"確定申告が必要な可能性があります",
     stampZero:"所得税\n0円",
     vZeroTitle:"所得税の確定申告は不要の見込みです（所得税0円）",
-    vZeroReason:"申告不要の条件（給与2,000万円以下・給与以外の所得20万円以下）には当たりませんが、第3段階の入力で計算すると、利息を含めて計算した所得税は0円の見込みです。所得税の額が0円なら、所得税の確定申告の義務はありません（所得税法120条1項）。所得控除は見積り（自動では社会保険料を給与の15%）で、選んだ年分で計算しています。実際の控除で所得税がかかる場合は申告が必要です。利息は住民税の対象になるため、所得税の申告をしない場合は、利息を受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。",
+    vZeroReason:"申告不要の条件（給与2,000万円以下・給与以外の所得20万円以下）には当たりませんが、第3段階の入力で計算すると、利息を含めて計算した所得税は0円の見込みです。所得税の額が0円なら、所得税の確定申告の義務はありません（所得税法120条1項）。所得控除は見積り（自動では社会保険料を給与の15%）で、選んだ年分で計算しています。実際の控除で所得税がかかる場合は申告が必要です。利息などの給与以外の所得は住民税の対象になるため、所得税の申告をしない場合は、利息などを受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。",
     s3_basisCompoundZero:y=>`毎年課税されるため、1年あたり（最も利息が大きい年）で計算しています。年ごとに、所得税がかかるかで申告の要否が変わります。複数年の預金でも、選んだ年分の控除で計算する概算です。`,
     carryNoteZero:'◆ 所得税の申告の義務はありませんが、外国税額控除の繰越を使う場合は申告が必要です。今年は所得税が0円のため、現地源泉税（繰越額 <span id="r_carry" style="font-family:var(--mono)">—</span>）は今年の税から引けません。翌年以降3年以内に繰り越して使うには、繰り越す元の年（今年）から使う年まで、毎年、控除限度額と外国税額を書いた書類を付けて申告する必要があります（所得税法95条11項）。',
-    vGoReason:(cmp,fx)=>`給与2,000万円以下・${cmp?"1年あたりの利息":"利息"}${fx?"・為替差益":""}と別収入の合計が20万円以下、の条件を満たしています。利息は住民税の対象です。所得税の確定申告をしない場合は、原則として住民税の申告が必要です（くわしくは第2段階へ）。`,
+    vGoReason:(cmp,fx)=>`給与2,000万円以下・${cmp?"1年あたりの利息":"利息"}${fx?"・為替差益":""}と別収入の合計が20万円以下、の条件を満たしています。給与以外の所得（利息${fx?"・為替差益":""}など）は住民税の対象です。給与以外の所得があり、所得税の確定申告をしない場合は、原則として住民税の申告が必要です（くわしくは第2段階へ）。`,
     vSalary:"給与収入が2,000万円を超えるため、金額にかかわらず申告が必要です。",
     vCompound:fx=>`1年あたりの利息（円換算）${fx?"・為替差益":""}と別収入の合計が20万円を超えるため、毎年の申告が必要です。`,
     vSimple:fx=>`別収入と利息（円換算）${fx?"・為替差益":""}の合計が20万円を超えるため、申告が必要です。`,
@@ -1046,7 +1046,7 @@ const I18N = {
     s2_li1:"利息（円換算）と副業などの<strong>別収入の合計が年間20万円を超えた</strong>とき。期間を延ばす・預金額を増やす・金利や為替が上振れすると、20万円ラインを超えます。",
     s2_li2:"別収入（副業・不動産・他の投資益など）がある場合は<strong>利息と合算して判定</strong>します。利息単独で20万円以下でも、合算で超えることがあります。",
     s2_li3:"<strong>給与収入が2,000万円を超える</strong>とき。金額にかかわらず確定申告が必要です。",
-    s2_resident:"<strong>住民税は別扱い</strong>です。所得税の20万円ルールは住民税には適用されません。給与以外の所得（利息など）があり、所得税の確定申告をしない場合は、利息などを受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。所得税の確定申告をすれば、住民税の申告もしたものとみなされます（同法317条の3第1項）。",
+    s2_resident:"<strong>住民税は別扱い</strong>です。所得税の20万円ルールは住民税には適用されません。給与以外の所得（利息など）があり、所得税の確定申告をしない場合は、利息などを受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。所得税の確定申告をすれば、原則として、住民税の申告もしたものとみなされます（同法317条の3第1項）。",
     s3_title:"日本の所得税・外国税額控除の概算",
     s3_sub:"国外で受け取る預金利子は日本で源泉徴収されないため、申告する場合は総合課税（累進）で計算します。追加で数点を入力してください。",
     s3_assume:"前提：所得控除は、社会保険料＝給与収入×15％と、選んだ年分の基礎控除（合計所得金額に応じて変わります）で自動見積り／給与所得控除も選んだ年分の額／住民税は一律10％・復興特別所得税2.1％／控除限度額の国外所得は所得総額の90％を上限（調整国外所得金額）／条約の限度税率を超えて現地徴収された分は日本で控除できない場合があります。あくまで概算です。",
@@ -1157,10 +1157,10 @@ const I18N = {
     vFileTitle:"A tax return is likely required",
     stampZero:"TAX\n¥0",
     vZeroTitle:"No income tax return is expected to be required (income tax ¥0)",
-    vZeroReason:"The filing exemption for employees (salary ¥20m or less, other income ¥200,000 or less) does not apply, but with the inputs in step 3, income tax calculated including the interest is expected to be ¥0. When income tax is ¥0, there is no obligation to file an income tax return (Income Tax Act, Art. 120(1)). Deductions are estimated (automatic mode assumes social insurance of 15% of salary) for the selected tax year; if your actual deductions leave income tax payable, you must file. Because the interest is subject to resident tax, if you do not file an income tax return you must file a resident tax return by 15 March of the year after you receive the interest, with the municipality where you have your address on 1 January of that following year (Local Tax Act, Art. 317-2(1); except where exempted, e.g. by municipal ordinance).",
+    vZeroReason:"The filing exemption for employees (salary ¥20m or less, other income ¥200,000 or less) does not apply, but with the inputs in step 3, income tax calculated including the interest is expected to be ¥0. When income tax is ¥0, there is no obligation to file an income tax return (Income Tax Act, Art. 120(1)). Deductions are estimated (automatic mode assumes social insurance of 15% of salary) for the selected tax year; if your actual deductions leave income tax payable, you must file. Because income other than employment income (such as interest) is subject to resident tax, if you do not file an income tax return you must file a resident tax return by 15 March of the year after you receive that income, with the municipality where you have your address on 1 January of that following year (Local Tax Act, Art. 317-2(1); except where exempted, e.g. by municipal ordinance).",
     s3_basisCompoundZero:y=>`Because interest is taxed annually, this uses one year (the year with the largest interest). Whether a return is required depends, year by year, on whether income tax is payable. Even for a multi-year deposit, this estimate uses the deductions of the selected tax year.`,
     carryNoteZero:'◆ You have no obligation to file an income tax return, but you must file one if you want to carry the foreign tax credit forward. Because income tax is ¥0 this year, the local withholding tax (carry-forward <span id="r_carry" style="font-family:var(--mono)">—</span>) cannot be credited this year. To use it within the next three years, you must file a return each year from this year until the year you use it, attaching a statement of the credit limit and the foreign tax (Income Tax Act, Art. 95(11)).',
-    vGoReason:(cmp,fx)=>`Employment income is ¥20m or less, and ${cmp?"annual interest":"interest"}${fx?", FX gain,":""} plus other income totals ¥200,000 or less. The interest is subject to resident tax. If you do not file an income tax return, you generally must file a resident tax return (see step 2 for details).`,
+    vGoReason:(cmp,fx)=>`Employment income is ¥20m or less, and ${cmp?"annual interest":"interest"}${fx?", FX gain,":""} plus other income totals ¥200,000 or less. Income other than employment income (such as interest${fx?" and FX gain":""}) is subject to resident tax. If you have any such income and do not file an income tax return, you generally must file a resident tax return (see step 2 for details).`,
     vSalary:"Employment income exceeds ¥20,000,000, so a return is required regardless of the amounts.",
     vCompound:fx=>`Annual interest${fx?", FX gain,":""} plus other income exceeds ¥200,000, so a return is required each year.`,
     vSimple:fx=>`Interest${fx?", FX gain,":""} plus other income exceeds ¥200,000, so a return is required.`,
@@ -1169,7 +1169,7 @@ const I18N = {
     s2_li1:"Interest (in yen) plus <strong>other income exceeds ¥200,000 in a year</strong>. A longer term, a larger deposit, or a higher rate or FX rate can push you over the line.",
     s2_li2:"If you have other income (side work, property, other investment gains), it is <strong>aggregated with the interest</strong>. Interest alone may be under ¥200,000 while the total is not.",
     s2_li3:"<strong>Employment income exceeds ¥20,000,000.</strong> A return is then required regardless of the amounts.",
-    s2_resident:"<strong>Resident tax is separate.</strong> The ¥200,000 rule applies to income tax only. If you have income other than employment income (such as interest) and do not file an income tax return, you must file a resident tax return by 15 March of the year after you receive that income, with the municipality where you have your address on 1 January of that following year (Local Tax Act, Art. 317-2(1); except where exempted, e.g. by municipal ordinance). If you file an income tax return, you are deemed to have filed a resident tax return as well (same Act, Art. 317-3(1)).",
+    s2_resident:"<strong>Resident tax is separate.</strong> The ¥200,000 rule applies to income tax only. If you have income other than employment income (such as interest) and do not file an income tax return, you must file a resident tax return by 15 March of the year after you receive that income, with the municipality where you have your address on 1 January of that following year (Local Tax Act, Art. 317-2(1); except where exempted, e.g. by municipal ordinance). If you file an income tax return, you are generally deemed to have filed a resident tax return as well (same Act, Art. 317-3(1)).",
     s3_title:"Japanese income tax and the foreign tax credit",
     s3_sub:"Interest paid outside Japan is not withheld at source by Japan, so if you file, it is aggregated and taxed at progressive rates. A few more inputs are needed.",
     s3_assume:"Assumptions: deductions estimated automatically as social insurance (15% of salary) plus the basic deduction for the selected tax year, which depends on total income; the employment income deduction also follows the selected year; resident tax at a flat 10%; special reconstruction income tax at 2.1%; foreign-source income in the credit limit is capped at 90% of total income (adjusted foreign source income). Foreign tax withheld above a treaty cap may not be creditable in Japan. These are estimates only.",

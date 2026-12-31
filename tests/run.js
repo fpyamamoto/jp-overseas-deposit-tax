@@ -307,6 +307,14 @@ if(im){
       check(key + " names the income tax return", /所得税の申告/.test(I18N.ja[key]) && /income tax return/.test(I18N.en[key]));
     }
     // the verdict text the reader sees first
+    // it covers all income other than employment income (FX gain when entered), and only applies if there is any
+    for(const c of [true, false]){
+      check("verdict text names the FX gain only when there is one (" + c + ")",
+            /利息・為替差益など/.test(I18N.ja.vGoReason(c, true)) && !/為替差益/.test(I18N.ja.vGoReason(c, false)) && /interest and FX gain\)/.test(I18N.en.vGoReason(c, true)) && !/FX gain/.test(I18N.en.vGoReason(c, false)));
+      check("verdict text is conditional on having such income (" + c + ")",
+            /給与以外の所得があり、所得税の確定申告をしない場合は/.test(I18N.ja.vGoReason(c, false)) && /If you have any such income and do not file/.test(I18N.en.vGoReason(c, false)));
+    }
+    check("zero-tax reason covers all income other than employment income", /利息などの給与以外の所得は住民税の対象になるため/.test(I18N.ja.vZeroReason) && /Because income other than employment income \(such as interest\) is subject to resident tax/.test(I18N.en.vZeroReason));
     for(const a of [true, false]) for(const f of [true, false]){
       check("verdict text says a resident tax return is generally needed (" + a + "," + f + ")",
             /所得税の確定申告をしない場合は、原則として住民税の申告が必要です/.test(I18N.ja.vGoReason(a, f)) && /generally must file a resident tax return/.test(I18N.en.vGoReason(a, f)));
