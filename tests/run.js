@@ -291,6 +291,14 @@ if(im){
           /所得控除は見積り（自動では社会保険料を給与の15%）で、選んだ年分で計算しています/.test(I18N.ja.vZeroReason));
     check("ja reason: resident tax return is required (Local Tax Act 317-2(1))",
           /住民税の申告（3月15日まで）が必要です（地方税法317条の2第1項/.test(I18N.ja.vZeroReason));
+    // step 2 resident tax note: a duty, not "may be required" (Local Tax Act 317-2(1), 317-3(1)); same wording as vZeroReason
+    const li4 = (html.match(/<li data-i18n-html="s2_li4">([\s\S]*?)<\/li>/) || [])[1];
+    eq("step 2 resident tax note: static HTML equals the ja dictionary", li4, I18N.ja.s2_li4);
+    const duty = "お住まいの市区町村に住民税の申告（3月15日まで）が必要です（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。";
+    check("ja step 2 note states the duty in the same words as the zero-tax reason", I18N.ja.s2_li4.includes(duty) && I18N.ja.vZeroReason.includes(duty));
+    check("ja step 2 note: an income tax return counts as the resident tax return (317-3(1))", /317条の3第1項/.test(I18N.ja.s2_li4) && /みなされます/.test(I18N.ja.s2_li4));
+    check("ja step 2 note is no longer hedged", !/必要な場合があります/.test(I18N.ja.s2_li4));
+    check("en step 2 note states the duty, the deadline and both articles", /must file/.test(I18N.en.s2_li4) && /15 March/.test(I18N.en.s2_li4) && /317-2\(1\)/.test(I18N.en.s2_li4) && /317-3\(1\)/.test(I18N.en.s2_li4) && !/may still be required/.test(I18N.en.s2_li4));
     check("en reason cites Art. 120(1)", /Art\. 120\(1\)/.test(I18N.en.vZeroReason));
     check("en reason names the salary condition", /salary ¥20m or less, other income ¥200,000 or less/.test(I18N.en.vZeroReason));
     check("en reason: resident tax (Art. 317-2(1))", /Art\. 317-2\(1\)/.test(I18N.en.vZeroReason));
@@ -326,6 +334,7 @@ check("row labels wrap on narrow screens", /@media\(max-width:520px\)\{\.lrow \.
       "フィリピン": {rate:0.10, treaty:"有", range:false},   // treaty 11(2) as amended 10%
       "メキシコ":   {rate:0.10, treaty:"有", range:false},   // treaty 11(2)(a)(iii) 10% for interest paid by a bank
     };
+    check("トルコ note: rates in force after the July 2025 decree (25% on FX dates from 2023)", /（2025年7月の大統領令のあとの率）/.test(C("トルコ").note) && /\(as they stand after the July 2025 presidential decree\)/.test(C("トルコ").noteEn));
     for(const [name, w] of Object.entries(T)){
       const c = C(name);
       check(name + " row exists", !!c);
