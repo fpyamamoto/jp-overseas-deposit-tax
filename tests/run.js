@@ -289,16 +289,28 @@ if(im){
           /利息を含めて計算した所得税は0円の見込みです/.test(I18N.ja.vZeroReason) && !/所得控除以下/.test(I18N.ja.vZeroReason));
     check("ja reason: deductions are estimates for the selected year",
           /所得控除は見積り（自動では社会保険料を給与の15%）で、選んだ年分で計算しています/.test(I18N.ja.vZeroReason));
-    check("ja reason: resident tax return is required (Local Tax Act 317-2(1))",
-          /住民税の申告（3月15日まで）が必要です（地方税法317条の2第1項/.test(I18N.ja.vZeroReason));
-    // step 2 resident tax note: a duty, not "may be required" (Local Tax Act 317-2(1), 317-3(1)); same wording as vZeroReason
-    const li4 = (html.match(/<li data-i18n-html="s2_li4">([\s\S]*?)<\/li>/) || [])[1];
-    eq("step 2 resident tax note: static HTML equals the ja dictionary", li4, I18N.ja.s2_li4);
-    const duty = "お住まいの市区町村に住民税の申告（3月15日まで）が必要です（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。";
-    check("ja step 2 note states the duty in the same words as the zero-tax reason", I18N.ja.s2_li4.includes(duty) && I18N.ja.vZeroReason.includes(duty));
-    check("ja step 2 note: an income tax return counts as the resident tax return (317-3(1))", /317条の3第1項/.test(I18N.ja.s2_li4) && /みなされます/.test(I18N.ja.s2_li4));
-    check("ja step 2 note is no longer hedged", !/必要な場合があります/.test(I18N.ja.s2_li4));
-    check("en step 2 note states the duty, the deadline and both articles", /must file/.test(I18N.en.s2_li4) && /15 March/.test(I18N.en.s2_li4) && /317-2\(1\)/.test(I18N.en.s2_li4) && /317-3\(1\)/.test(I18N.en.s2_li4) && !/may still be required/.test(I18N.en.s2_li4));
+    // resident tax: a duty, not "may be required"; due by 15 March of the following year, to the municipality of residence on 1 January
+    // (Local Tax Act 317-2(1), 317-3(1), 318). The same words are used in the zero-tax reason and in step 2.
+    const duty = "受け取った年の翌年3月15日までに、翌年1月1日に住所がある市区町村へ住民税の申告をする必要があります（地方税法317条の2第1項。市区町村の条例で除かれる場合などを除きます）。";
+    const dutyEn = s => /must file/.test(s) && /15 March/.test(s) && /1 January/.test(s) && /following year/.test(s) && /317-2\(1\)/.test(s) && !/your municipality/.test(s);
+    check("ja: the zero-tax reason and the step 2 note state the duty in the same words", I18N.ja.vZeroReason.includes(duty) && String(I18N.ja.s2_resident).includes(duty));
+    check("en: both state the duty, the deadline, the municipality and the article", dutyEn(I18N.en.vZeroReason) && dutyEn(String(I18N.en.s2_resident)));
+    check("ja/en step 2 note: an income tax return counts as the resident tax return (317-3(1))", /みなされます（同法317条の3第1項）/.test(I18N.ja.s2_resident) && /317-3\(1\)/.test(I18N.en.s2_resident));
+    check("no hedged or misplaced wording is left", !/申告が必要な場合があります|お住まいの市区町村|別途ご確認/.test(html) && !/may still be required|assessed separately/.test(html));
+    // step 2: the resident tax note is not one of the conditions that change the income tax verdict
+    const list = (html.match(/<ul class="clist">([\s\S]*?)<\/ul>/) || [])[1] || "";
+    check("step 2 list holds the three income tax conditions only", (list.match(/<li /g) || []).length === 3 && !/住民税/.test(list));
+    const res = (html.match(/data-i18n-html="s2_resident">([\s\S]*?)<\/div>/) || [])[1];
+    eq("step 2 resident tax note: static HTML equals the ja dictionary", res, I18N.ja.s2_resident);
+    for(const key of ["s2_title", "s2_h"]){
+      eq(key + ": static HTML equals the ja dictionary", (html.match(new RegExp('data-i18n="' + key + '">([^<]*)<')) || [])[1], I18N.ja[key]);
+      check(key + " names the income tax return", /所得税の申告/.test(I18N.ja[key]) && /income tax return/.test(I18N.en[key]));
+    }
+    // the verdict text the reader sees first
+    for(const a of [true, false]) for(const f of [true, false]){
+      check("verdict text says a resident tax return is generally needed (" + a + "," + f + ")",
+            /所得税の確定申告をしない場合は、原則として住民税の申告が必要です/.test(I18N.ja.vGoReason(a, f)) && /generally must file a resident tax return/.test(I18N.en.vGoReason(a, f)));
+    }
     check("en reason cites Art. 120(1)", /Art\. 120\(1\)/.test(I18N.en.vZeroReason));
     check("en reason names the salary condition", /salary ¥20m or less, other income ¥200,000 or less/.test(I18N.en.vZeroReason));
     check("en reason: resident tax (Art. 317-2(1))", /Art\. 317-2\(1\)/.test(I18N.en.vZeroReason));
@@ -327,6 +339,8 @@ check("row labels wrap on narrow screens", /@media\(max-width:520px\)\{\.lrow \.
     const COUNTRIES = vm.runInNewContext("(" + cm[1] + ")", {});
     const C = name => COUNTRIES.find(c => c.name === name);
     eq("28 rows", COUNTRIES.length, 28);
+    // the number in the README follows the table ("その他" is not a country)
+    check("README country count", fs.readFileSync(path.join(__dirname, "..", "README.md"), "utf8").includes((COUNTRIES.length - 1) + "か国の源泉税率"));
     const T = {
       "タイ":       {rate:0.15, treaty:"有", range:false},   // Japan-Thailand treaty 11(2): caps for companies only; Revenue Code s.50(2)(a) 15%
       "トルコ":     {rate:0.15, treaty:"有", range:true},    // Japan-Turkey treaty 11(2)(b) 15%
